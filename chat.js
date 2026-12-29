@@ -26,6 +26,7 @@
   let history = [];
   let hasOpenedBefore = false;
   let sending = false;
+  let openedBy = toggle; // keyboard focus goes back here when the panel closes
 
   function addMessage(role, text) {
     const row = document.createElement('div');
@@ -36,7 +37,8 @@
     return row;
   }
 
-  function openPanel() {
+  function openPanel(opener) {
+    openedBy = opener;
     panel.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     if (!hasOpenedBefore) {
@@ -49,10 +51,11 @@
   function closePanel() {
     panel.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
+    openedBy.focus({ preventScroll: true });
   }
 
   toggle.addEventListener('click', () => {
-    if (panel.hidden) openPanel();
+    if (panel.hidden) openPanel(toggle);
     else closePanel();
   });
 
@@ -67,7 +70,7 @@
   document.querySelectorAll('[data-open-chat]').forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
-      openPanel();
+      openPanel(el);
     });
   });
 

@@ -58,13 +58,15 @@ const navMenu   = document.getElementById('navMenu');
 
 hamburger.addEventListener('click', () => {
   hamburger.classList.toggle('open');
-  navMenu.classList.toggle('open');
+  const isOpen = navMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', String(isOpen));
 });
 
 navLinks.forEach((link) => {
   link.addEventListener('click', () => {
     hamburger.classList.remove('open');
     navMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
   });
 });
 
