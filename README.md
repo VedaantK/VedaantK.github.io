@@ -6,7 +6,8 @@ Plain HTML, CSS and JavaScript on GitHub Pages, with a retro arcade theme. The b
 in the header is a working Breakout game.
 
 What's on it:
-- **Projects:** short write-ups with links to the live demos and code.
+- **Projects:** finance work first (Research Desk, Horizon, NBA Predictor), then everything else,
+  with links to the live demos and code.
 - **NBA predictor dashboard** ([`nba-predictor/`](nba-predictor/)): the live front end for
   [nbapred](https://github.com/VedaantK/nbapred).
 - **Crossy Road clone** ([`crossy-road/`](crossy-road/)): a browser game made for a class.

@@ -26,14 +26,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vedaant Kulkarni — CMU freshman studying Statistics &amp; Machine Learning. Portfolio of projects and interests." />
-  <title>VEDAANT.K — Portfolio</title>
+  <meta name="description" content="Vedaant Kulkarni, a CMU freshman studying Statistics &amp; Machine Learning. Finance projects: a public log of tested stock strategies, a backtester, and NBA forecasts compared with market prices." />
+  <title>Vedaant Kulkarni — Finance &amp; Data Projects</title>
+  <link rel="canonical" href="https://vedaantk.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vedaantk.github.io/" />
+  <meta property="og:title" content="Vedaant Kulkarni — Finance &amp; Data Projects" />
+  <meta property="og:description" content="Vedaant Kulkarni, a CMU freshman studying Statistics &amp; Machine Learning. Finance projects: a public log of tested stock strategies, a backtester, and NBA forecasts compared with market prices." />
+  <meta property="og:image" content="https://vedaantk.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vedaant Kulkarni's name in retro arcade lettering beside rows of coloured bricks" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0a1a'/%3E%3Cpath d='M2 3h5v3H2z' fill='%23ff3c6e'/%3E%3Cpath d='M9 3h5v3H9z' fill='%23ffe74c'/%3E%3Cpath d='M7 8h2v2H7z' fill='%23e0e0ff'/%3E%3Cpath d='M4 12h8v2H4z' fill='%2300f5ff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
   <!-- AI-assisted: Google Fonts loaded here for the retro pixel aesthetic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a href="#projects" class="skip-link">Skip to projects</a>
 
   <!-- Scanline overlay -->
   <div class="scanlines"></div>
@@ -48,7 +60,7 @@
       <li><a href="#contact"  class="nav-btn">[ CONTACT ]</a></li>
     </ul>
     <div class="nav-score">SCORE: <span id="score">000000</span></div>
-    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation">
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -99,7 +111,7 @@
 
     <div class="about-grid">
       <div class="about-photo pixel-border">
-        <img src="assets/photo.jpg" alt="Vedaant Kulkarni" />
+        <img src="assets/photo.jpg" alt="Vedaant Kulkarni standing by a river with city buildings behind him" />
       </div>
 
       <div class="about-right">
@@ -146,11 +158,11 @@
     <div class="section-header">
       <span class="section-num">02 //</span>
       <h2 class="section-title">PROJECTS.DAT</h2>
-      <span class="scroll-hint-inline">◀ SCROLL ▶</span>
     </div>
 
-    <!-- Markets projects first, then newest to oldest — cards scroll horizontally, oldest ends up on the right -->
-    <div class="projects-grid">
+    <!-- Finance projects lead, always visible as a grid -->
+    <h3 class="projects-subhead">FINANCE PROJECTS</h3>
+    <div class="projects-featured">
 
       <!-- Research desk: every systematic strategy tested, published whether it worked or not -->
       <article class="project-card pixel-border">
@@ -160,11 +172,11 @@
           </div>
           <span class="project-tag">MARKETS</span>
         </div>
-        <h3 class="project-name">RESEARCH DESK</h3>
+        <h4 class="project-name">RESEARCH DESK</h4>
         <p class="project-desc">
-          Every S&amp;P 500 strategy I've tested, published with the same detail whether it
-          worked or not. Most didn't. Rules and pass/fail gates are fixed before the first run,
-          and a strategy gets a single sealed out-of-sample test.
+          A public record of every rule-based stock strategy I've tested, whether it worked or
+          not. Most didn't. The pass/fail rules are set before the first test, and an idea that
+          passes gets one final test on data kept hidden until then.
         </p>
         <div class="project-tech">
           <span>Python</span><span>CRSP</span><span>Compustat</span><span>Backtesting</span>
@@ -183,11 +195,12 @@
           </div>
           <span class="project-tag">MARKETS</span>
         </div>
-        <h3 class="project-name">HORIZON</h3>
+        <h4 class="project-name">HORIZON</h4>
         <p class="project-desc">
-          A backtester that accepts a result only when three independent engines agree on every
-          fill and every dollar. Built to catch the mistakes that create fake returns:
-          look-ahead, survivorship bias, missing costs and testing too many ideas.
+          A tool that checks whether a trading idea would have worked in the past. It runs each
+          idea through three separately built simulators and throws out the result if they
+          disagree on any trade or on the cash left over. It guards against common mistakes: using
+          future prices, ignoring companies that failed, or leaving out trading costs.
         </p>
         <div class="project-tech">
           <span>Python</span><span>vectorbt</span><span>Nautilus Trader</span><span>pandas</span>
@@ -197,7 +210,40 @@
         </div>
       </article>
 
-      <!-- Market Mayhem — Balatro-style investing roguelike for iPhone (newest non-markets project) -->
+      <!-- NBA Predictor: player-points forecasts compared with market prices -->
+      <article class="project-card pixel-border">
+        <div class="project-top">
+          <div class="project-bricks" aria-hidden="true">
+            <div class="pb b-green"></div><div class="pb b-green"></div><div class="pb b-green"></div>
+          </div>
+          <span class="project-tag">PREDICTION MARKETS</span>
+        </div>
+        <h4 class="project-name">NBA PREDICTOR</h4>
+        <p class="project-desc">
+          Are betting markets pricing NBA players correctly? Four models forecast how many points
+          a player will score, and the combined forecast is compared with sportsbook and
+          prediction-market prices to look for mispriced bets. Paper bets only, no real money. I
+          haven't shown that it beats real betting lines.
+        </p>
+        <div class="project-tech">
+          <span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>PyTorch</span><span>FastAPI</span><span>React</span>
+        </div>
+        <div class="project-links">
+          <a href="nba-predictor/" class="btn-sm">[ STATS ]</a>
+          <a href="https://github.com/VedaantK/nbapred" class="btn-sm" target="_blank" rel="noopener">[ CODE ]</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Everything else, newest to oldest, in the horizontal scroller -->
+    <div class="projects-subhead-row">
+      <h3 class="projects-subhead">OTHER PROJECTS</h3>
+      <span class="scroll-hint-inline" aria-hidden="true">◀ SCROLL ▶</span>
+    </div>
+    <div class="projects-grid" role="region" aria-label="Other projects, scrolls sideways" tabindex="0">
+
+      <!-- Market Mayhem — Balatro-style investing roguelike for iPhone -->
       <article class="project-card pixel-border">
         <div class="project-top">
           <div class="project-bricks" aria-hidden="true">
@@ -205,7 +251,7 @@
           </div>
           <span class="project-tag">MOBILE GAME</span>
         </div>
-        <h3 class="project-name">MARKET MAYHEM</h3>
+        <h4 class="project-name">MARKET MAYHEM</h4>
         <p class="project-desc">
           A cartoon investing roguelike for iPhone. Each week you buy upgrades in a shop,
           bet on sports, trade crypto and stocks, and try to beat a cash goal that keeps
@@ -220,7 +266,7 @@
         </div>
       </article>
 
-      <!-- Movie Finder — semantic search over Netflix titles with ChromaDB -->
+      <!-- Movie Finder — semantic search over movies and shows with ChromaDB -->
       <article class="project-card pixel-border">
         <div class="project-top">
           <div class="project-bricks" aria-hidden="true">
@@ -228,12 +274,11 @@
           </div>
           <span class="project-tag">VECTOR DB</span>
         </div>
-        <h3 class="project-name">MOVIE FINDER</h3>
+        <h4 class="project-name">MOVIE FINDER</h4>
         <p class="project-desc">
-          Describe the vibe you're in the mood for and get matching Netflix titles, even
-          when your words don't appear in any description. Searches 8,800+ titles by meaning
-          with a persistent ChromaDB vector database, lets you add your own titles, and
-          recommends new picks from the average taste of your watchlist.
+          Describe a movie in your own words and find it, even if none of those words appear in
+          its description. Searches about 13,800 movies and shows by meaning, lets you add your
+          own titles, and recommends new ones based on your watchlist.
         </p>
         <div class="project-tech">
           <span>Python</span><span>ChromaDB</span><span>Embeddings</span><span>pandas</span>
@@ -251,11 +296,11 @@
           </div>
           <span class="project-tag">WEB APP</span>
         </div>
-        <h3 class="project-name">OPENING TRAINER</h3>
+        <h4 class="project-name">OPENING TRAINER</h4>
         <p class="project-desc">
-          Learn chess openings by actually playing them. Drills your repertoire with spaced
-          repetition so the lines you miss come back sooner, and shows real move stats from
-          Lichess games. Progress is saved through serverless functions backed by Supabase.
+          Learn chess openings by actually playing them. The lines you miss come back sooner,
+          like flashcards, and you can see what real players do next using Lichess game data.
+          Progress is saved in a Supabase database.
         </p>
         <div class="project-tech">
           <span>JavaScript</span><span>Vite</span><span>chess.js</span><span>Render</span><span>Supabase</span>
@@ -274,7 +319,7 @@
           </div>
           <span class="project-tag">AI AGENT</span>
         </div>
-        <h3 class="project-name">CHAT WITH VEDAANT.EXE</h3>
+        <h4 class="project-name">CHAT WITH VEDAANT.EXE</h4>
         <p class="project-desc">
           An AI version of me, built from a persona system prompt so it actually sounds like me
           instead of a generic assistant. FastAPI backend calling the OpenAI API, deployed on
@@ -284,32 +329,7 @@
           <span>Python</span><span>FastAPI</span><span>OpenAI API</span><span>Render</span>
         </div>
         <div class="project-links">
-          <a href="#" class="btn-sm" data-open-chat>[ CHAT ]</a>
-        </div>
-      </article>
-
-      <!-- NBA Predictor — ML ensemble for player points props -->
-      <article class="project-card pixel-border">
-        <div class="project-top">
-          <div class="project-bricks" aria-hidden="true">
-            <div class="pb b-green"></div><div class="pb b-green"></div><div class="pb b-green"></div>
-          </div>
-          <span class="project-tag">ML / DATA</span>
-        </div>
-        <h3 class="project-name">NBA PREDICTOR</h3>
-        <p class="project-desc">
-          Predicts NBA player points using an ensemble of Linear Regression,
-          Random Forest and XGBoost trained on 50+ engineered features. Converts
-          predictions into over/under probabilities and compares them against
-          sportsbook and prediction-market prices to surface positive expected
-          value. FastAPI backend, React dashboard, SQLite store.
-        </p>
-        <div class="project-tech">
-          <span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>FastAPI</span><span>React</span>
-        </div>
-        <div class="project-links">
-          <a href="nba-predictor/" class="btn-sm">[ STATS ]</a>
-          <a href="https://github.com/VedaantK/nbapred" class="btn-sm" target="_blank" rel="noopener">[ CODE ]</a>
+          <button type="button" class="btn-sm" data-open-chat>[ CHAT ]</button>
         </div>
       </article>
 
@@ -321,7 +341,7 @@
           </div>
           <span class="project-tag">GAME</span>
         </div>
-        <h3 class="project-name">ROAD RACER</h3>
+        <h4 class="project-name">ROAD RACER</h4>
         <p class="project-desc">
           Crossy Road, flipped: you're the car and the chickens are the traffic.
           A 3D Three.js game where you drive up an endless country road, dodging
@@ -344,7 +364,7 @@
           </div>
           <span class="project-tag">PORTFOLIO</span>
         </div>
-        <h3 class="project-name">THIS PORTFOLIO</h3>
+        <h4 class="project-name">THIS PORTFOLIO</h4>
         <p class="project-desc">
           The site you're looking at. Retro 80s arcade aesthetic built with vanilla HTML, CSS, and
           JavaScript. Responsive, interactive, and deployed on GitHub Pages.
@@ -384,7 +404,7 @@
       </div>
     </div>
 
-    <div class="projects-grid">
+    <div class="projects-grid" role="region" aria-label="Special situations book, scrolls sideways" tabindex="0">
 
       <article class="project-card book-card pixel-border">
         <div class="project-top">

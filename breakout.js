@@ -12,6 +12,8 @@
 (function () {
   const canvas = document.getElementById('breakout-canvas');
   if (!canvas) return;
+  // Visitors who ask their device for less motion get a still page
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx  = canvas.getContext('2d');
   const hero = document.getElementById('hero');
 

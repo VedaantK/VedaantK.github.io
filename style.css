@@ -51,6 +51,26 @@ body {
   overflow-x: hidden;
 }
 
+/* ── KEYBOARD ACCESS ── */
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--yellow);
+  color: var(--bg);
+  padding: 0.4rem 0.8rem;
+}
+
+.skip-link:focus {
+  top: 0.6rem;
+}
+
 /* ── SCANLINE OVERLAY ── */
 .scanlines {
   position: fixed;
@@ -369,8 +389,10 @@ section {
   font-size: 0.45rem;
   color: var(--cyan);
   text-decoration: none;
+  background: transparent;
   border: 2px solid var(--cyan);
   padding: 0.4rem 0.6rem;
+  cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
 
@@ -476,7 +498,7 @@ section {
 
 .skill-tag {
   font-family: var(--font-pixel);
-  font-size: 0.35rem;
+  font-size: 0.5rem;
   color: var(--bg);
   background: var(--green);
   padding: 0.25rem 0.5rem;
@@ -501,6 +523,44 @@ section {
    ═══════════════════════════════════════════════ */
 #projects {
   padding: 100px 2rem 80px;
+}
+
+.projects-subhead {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: normal;
+  color: var(--yellow);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.2rem;
+}
+
+.projects-subhead-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 3.5rem;
+}
+
+.projects-subhead-row .projects-subhead {
+  font-size: 0.55rem;
+  color: var(--fg);
+  opacity: 0.8;
+}
+
+/* Finance projects: all three visible at once */
+.projects-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem;
+}
+
+.projects-featured .project-name {
+  font-size: 0.95rem;
+}
+
+.projects-featured .project-desc {
+  font-size: 1.15rem;
+  line-height: 1.55;
+  opacity: 1;
 }
 
 /* Horizontal scroller, newest project card first (left) */
@@ -590,7 +650,7 @@ section {
 
 .project-tech span {
   font-family: var(--font-pixel);
-  font-size: 0.35rem;
+  font-size: 0.5rem;
   color: var(--cyan);
   border: 1px solid var(--cyan);
   padding: 0.2rem 0.4rem;
@@ -967,6 +1027,9 @@ section {
   .about-photo {
     max-height: 460px;
   }
+  .projects-featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .brick-grid {
     display: none;
   }
@@ -1019,6 +1082,7 @@ section {
     padding: 80px 1.2rem 50px;
   }
   #about,
+  #projects,
   #book,
   #contact {
     padding: 80px 1.2rem 50px;
@@ -1071,16 +1135,13 @@ section {
 
   /* ── Projects ── */
   .project-card {
-    flex-basis: 82vw;
+    flex-basis: 74vw; /* leaves the next card peeking in, so it is clear the row scrolls */
   }
   .scroll-hint-inline {
     display: none;
   }
   .project-name {
     font-size: 0.6rem;
-  }
-  .project-tech span {
-    font-size: 0.32rem;
   }
 
   /* ── Contact ── */
@@ -1104,5 +1165,19 @@ section {
   }
   .chat-toggle-label {
     display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   REDUCED MOTION
+   breakout.js also stops the ball for these visitors
+   ═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
